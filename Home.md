@@ -24,3 +24,23 @@ activemysql.Model. No method is needed to override.Let, the Class is Sample.
 
    6) Create an object of your class, in this case, Sample. Sample object may have several constructors or may call several methods. Meanwhile,Save the object by calling sampleObject.save(). In mysql, the current value of the object will be saved.
 
+   7) For selection through table, create an object of activemysql.Select class. It has 2 constructors. First one takes column name as parameter which to select. if the column name provided by you is "*", then all columns will be selected.
+
+   8)from() takes an class<?> argument. This is the class which will be act as a table. In this case, this is Sample.class.
+
+   9)where() is optional. If not provided, every row will be returned. If provided, rows will be filtered. It takes 2 arguments. First one is an array of String named columns. Second one is another array of String names values. Both the 2 String array must have same length. Otherwise, ActiveMySQLException may be thrown. This clause ensures that, rows returned by the final query must have columns[i]=values[i].
+
+   10)limit() is optional. It takes an integer value for limiting the number of rows returned. 
+
+   11)execute() is the last method which is mandatory. This method returns the all rows as a list of Object. These objects can be cast to get the actual Sample Object.
+
+   12) The whole selection procedure supports fluent API. A simple scenario is explained below:
+
+`List<Object> datas = new Select("*").from(Sample.class).where(new String[]{"columnName"},new String[]{"value"}).limit(10).execute();`
+`for(Object data:datas)`
+`{`
+   `Sample sample = (Sample)data;`
+   `// do anything with sample`
+`}`
+
+
