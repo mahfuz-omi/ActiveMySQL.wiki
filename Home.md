@@ -1,18 +1,18 @@
  **Project Dependencies**:
 
-   1)mysql-connector-java.jar(any version).
-   2)ActiveMySQL.jar.
+   1)ActiveMySQL.jar.
+(No need to add mysql-connector.jar)
 
 **How to start**:
 
-   1) Add ActiveMySQL.jar and mysql-connector-java.jar to your project and include them to your classpath.
+   1) Add ActiveMySQL.jar to your project and include them to your classpath.
 
-   2) The Class which will act as a Table for mysql and whose member will be saved as columns on that table must extend 
+   2) The Class which will act as a Table for mysql and whose members will be saved as columns on that table must extend 
 activemysql.Model. No method is needed to override.Let, the Class is Sample.
 
-   3) Sample Class must have some annotations such as: database name, mysql username, mysql password. if database name is not provided, this library assumes that the database name is "test".So, in mysql, there must be a database with name "test". This is pre-requisite. Default value for username is "root" and password is "". The table name for Sample class will be the The name of the class itself. Column names will be the names of the fields(private,public,protected,default) of the class.
+   3) Sample Class may have some annotations such as: database name, mysql username, mysql password. if database name is not provided, this library assumes that the database name is "test".In mysql,a database with name "test" will be created automatically. Default value for username is "root" and password is "".You can override this by adding  "DBSettings" annotation. The table name for Sample class will be the The name of the class itself. Column names will be the names of the fields(private,public,protected,default) of the class.
 
-   4) Version 1.0.0 supports only 3 data types. They are: INT,DOUBLE and VARCHAR(25). Java bye,short,int,long will be converted to mysql INT type; Java String will be converted to mysql VARCHAR(25) type; Java floar,double will be converted to mysql DOUBLE type. Other data types are not supported.
+   4) Version 1.0.1 supports only 3 data types. They are: INT,DOUBLE and VARCHAR(25). Java bye,short,int,long will be converted to mysql INT type; Java String will be converted to mysql VARCHAR(25) type; Java floar,double will be converted to mysql DOUBLE type. Other data types are not supported.
 
    5) Sample class must have setter method strictly followed Java Conventions. Such as-
 
@@ -22,21 +22,24 @@ activemysql.Model. No method is needed to override.Let, the Class is Sample.
    `this.myName = myName;`
 `}`
 
-   6) Operations supported by this library is create,insert,select. More operations will be added on future versions.
 
-   7) Create an object of your class, in this case, Sample. Sample object may have several constructors or may call several methods. Meanwhile,Save the object by calling sampleObject.save(). In mysql, the current value of the object will be saved.
+   6) Sample class must have an empty constructor.
 
-   8) For selection through table, create an object of activemysql.Select class. It has 2 constructors. First one takes column name as parameter which to select. if the column name provided by you is "*", then all columns will be selected.
+   7) Operations supported by this library is create,insert,select. More operations will be added on future versions.
 
-   9)from() takes an class<?> argument. This is the class which will be act as a table. In this case, this is Sample.class.
+   8) Create an object of your class, in this case, Sample. Sample object may have several constructors or may call several methods. Meanwhile,Save the object by calling sampleObject.save(). In mysql, the current value of the object will be saved.
 
-   10)where() is optional. If not provided, every row will be returned. If provided, rows will be filtered. It takes 2 arguments. First one is an array of String named columns. Second one is another array of String names values. Both the 2 String array must have same length. Otherwise, ActiveMySQLException may be thrown. This clause ensures that, rows returned by the final query must have columns[i]=values[i].
+   9) For selection through table, create an object of activemysql.Select class. It has 2 constructors. First one takes column name as parameter which to select. if the column name provided by you is "*", then all columns will be selected.
 
-   11)limit() is optional. It takes an integer value for limiting the number of rows returned. 
+   10)from() takes an class<?> argument. This is the class which will be act as a table. In this case, this is Sample.class.
 
-   12)execute() is the last method which is mandatory. This method returns the all rows as a list of Object. These objects can be cast to get the actual Sample Object.
+   11)where() is optional. If not provided, every row will be returned. If provided, rows will be filtered. It takes 2 arguments. First one is an array of String named columns. Second one is another array of String names values. Both the 2 String array must have same length. Otherwise, ActiveMySQLException may be thrown. This clause ensures that, rows returned by the final query must have columns[i]=values[i].
 
-   13) The whole selection procedure supports fluent API. A simple scenario is explained below:
+   12)limit() is optional. It takes an integer value for limiting the number of rows returned. 
+
+   13)execute() is the last method which is mandatory. This method returns the all rows as a list of Object. These objects can be cast to get the actual Sample Object.
+
+   14) The whole selection procedure supports fluent API. A simple scenario is explained below:
 
 `List<Object> datas = new Select("*").from(Sample.class).where(new String[]{"columnName"},new String[]{"value"}).limit(10).execute();`
 `for(Object data:datas)`
@@ -49,7 +52,7 @@ activemysql.Model. No method is needed to override.Let, the Class is Sample.
 
 ### Sample code
 
-Database: At localhost, create a database such as "test". Let, the username and the password is "root" and "" for mysql.
+Database: At localhost, let the database name to be created is "test". Let, the username and the password is "root" and "" for mysql.
 
 Model class:
 
@@ -100,7 +103,7 @@ client program:
             `System.out.println(t.d);`
         `}`
 
-output: At "http://localhost/phpmyadmin" ,database "test" must be updated as desired.
+output: At "http://localhost/phpmyadmin" ,database "test" must be created and updated as desired.
 
 
 
